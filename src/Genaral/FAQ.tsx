@@ -3,14 +3,14 @@ import { Plus, Minus } from "lucide-react";
 
 const faqs = [
   {
-    question: "Can We Meet Astrologer Sanjeeva Swamy?",
+    question: "Can We Meet Astrologer Raghavendra Shastri?",
     answer:
-      "Yes, personal meetings are available with prior appointment. Whatsapp Number:916302133653 ",
+      "Yes, personal meetings are available with prior appointment. Whatsapp Number:918073940819 ",
   },
   {
     question: "Is Telephonic Consultation Available?",
     answer:
-      "Yes, you can connect via phone from anywhere in the world. Phone Number:916302133653",
+      "Yes, you can connect via phone from anywhere in the world. Phone Number:918073940819",
   },
   {
     question: "What Kind Of Astrology Services Are Available Here?",
@@ -41,7 +41,7 @@ export default function FAQ() {
   };
 
   return (
-    <section className="bg-gradient-to-b from-orange-50 to-yellow-100 py-16 px-2">
+    <section className=" py-16 px-2">
       <div className="max-w-4xl mx-auto w-full">
         <h2 className="text-3xl md:text-4xl font-extrabold text-center text-red-700 montserrat">
           FAQs

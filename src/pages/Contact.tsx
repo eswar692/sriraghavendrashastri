@@ -3,13 +3,13 @@ import Form from "../Genaral/Form";
 
 export default function Contact() {
   return (
-    <div className="bg-gradient-to-b from-yellow-50 via-orange-50 to-orange-100 min-h-screen py-20 px-6">
+    <div className=" min-h-screen py-20 px-6">
       {/* Heading */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <h2 className="text-5xl font-extrabold text-orange-700 drop-shadow-sm">
           Contact Us
         </h2>
-        <p className="text-gray-700 mt-6 text-lg leading-relaxed">
+        <p className="text-gray-100 mt-6 text-lg leading-relaxed">
           We’re here to guide you on your spiritual journey. Reach out through{" "}
           <span className="font-medium text-orange-600">email</span>,{" "}
           <span className="font-medium text-orange-600">phone</span>, or fill
@@ -24,7 +24,7 @@ export default function Contact() {
           <h3 className="text-3xl font-semibold text-orange-700 mb-6">
             Get in Touch
           </h3>
-          <p className="text-gray-600 mb-6 text-lg leading-relaxed">
+          <p className="text-gray-800 mb-6 text-lg leading-relaxed">
             Whether you seek answers about your{" "}
             <span className="font-medium text-orange-600">career</span>,{" "}
             <span className="font-medium text-orange-600">love life</span>, or{" "}
@@ -35,15 +35,12 @@ export default function Contact() {
           <div className="space-y-5 text-lg">
             <p className="flex items-center gap-3">
               <Mail className="w-6 h-6 text-orange-600" />
-              <span>
-                <span className="font-semibold">Email:</span>{" "}
-                sanjiv34799@gmail.com
-              </span>
+              <span></span>
             </p>
             <p className="flex items-center gap-3">
               <Phone className="w-6 h-6 text-orange-600" />
               <span>
-                <span className="font-semibold">Phone:</span> +91 63021 33653
+                <span className="font-semibold">Phone:</span> +91 8073940819
               </span>
             </p>
           </div>
@@ -63,7 +60,7 @@ export default function Contact() {
         <h3 className="text-4xl font-bold text-orange-700 drop-shadow-sm">
           Our Astrology Services
         </h3>
-        <p className="text-gray-700 mt-6 text-lg leading-relaxed">
+        <p className="text-gray-100 mt-6 text-lg leading-relaxed">
           We provide expert guidance in{" "}
           <span className="font-medium text-orange-600">palm reading</span>,{" "}
           <span className="font-medium text-orange-600">

@@ -4,38 +4,42 @@ const testimonials = [
   {
     name: "Mala Kapoor",
     location: "Goa",
-    image: "https://astrologerdeepaksharma.in/images/client-1.png",
-    text: "I'm appreciative of Astrologer Sanjeev Swamy. For me, his prophecies come true. The fact that he is constantly there to lead me makes me feel lucky. It was great for me.",
+    image:
+      "https://i.pinimg.com/736x/58/3d/94/583d944cb18331d53fcadb54f8f1de18.jpg",
+    text: "I'm appreciative of Astrologer Raghavendra Shastri. For me, his prophecies come true. The fact that he is constantly there to lead me makes me feel lucky. It was great for me.",
   },
   {
     name: "Arjun Verma",
     location: "Mumbai",
-    image: "https://astrologerdeepaksharma.in/images/client-2.png",
-    text: "Astrologer Sanjeev Swamy gave me advice on business-related issues. I sought his advice when I was in the midst of a significant loss; his remedies are effective and yield results quickly.",
+    image:
+      "https://i.pinimg.com/1200x/4c/28/3d/4c283d8036d6184aa3078113e5c15870.jpg",
+    text: "Astrologer Raghavendra Shastri gave me advice on business-related issues. I sought his advice when I was in the midst of a significant loss; his remedies are effective and yield results quickly.",
   },
   {
     name: "Pratha Kumari",
     location: "Delhi",
-    image: "https://astrologerdeepaksharma.in/images/client-2.png",
+    image:
+      "https://i.pinimg.com/736x/58/13/b0/5813b0f140c6977fd3ae31cc268bc6ed.jpg",
     text: "My kids abruptly stopped paying attention to me. I sought his advice when I started to feel concerned. He offered solutions that improved my kids’ behavior and brought peace at home.",
   },
   {
     name: "Ravi Singh",
     location: "Bangalore",
-    image: "https://astrologerdeepaksharma.in/images/client-3.png",
+    image:
+      "https://i.pinimg.com/736x/b5/e2/3f/b5e23f08b802143add95a6c7ad052df6.jpg",
     text: "I was having relationship issues with my spouse. I sought his advice, and he provided me with remedies that helped me resolve my issues and brought harmony to my relationship.",
   },
 ];
 
 export default function Testimonials() {
   return (
-    <section className="bg-gradient-to-b from-yellow-50 via-orange-50 to-red-50 py-16 px-6">
+    <section className="  py-16 px-6">
       <div className="max-w-6xl mx-auto text-center">
         <h2 className="text-3xl md:text-4xl font-extrabold text-red-700">
           Client Words
         </h2>
-        <p className="mt-3 text-gray-600">
-          Astrologer Deepak Sharma has remedies for all your problems.
+        <p className="mt-3 text-gray-100">
+          Astrologer Raghavendra Shastri has remedies for all your problems.
         </p>
 
         <div className="mt-12 grid gap-8 md:grid-cols-3">
@@ -44,11 +48,19 @@ export default function Testimonials() {
               key={i}
               className="relative bg-white rounded-2xl shadow-lg p-6 flex flex-col items-center text-center hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
             >
-              <div className="w-20 h-20 rounded-full overflow-hidden border-4 border-red-500 shadow-md">
+              <div className="relative w-20 h-20 rounded-full overflow-hidden">
                 <img
                   src={t.image}
                   alt={t.name}
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-fit"
+                  style={{
+                    filter: "blur(2px)",
+                    transform: "scale(1.1)",
+                    maskImage:
+                      "radial-gradient(circle, black 60%, transparent 100%)",
+                    WebkitMaskImage:
+                      "radial-gradient(circle, black 60%, transparent 100%)",
+                  }}
                 />
               </div>
 

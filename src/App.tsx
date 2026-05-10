@@ -6,11 +6,16 @@ import Contact from "./pages/Contact";
 import Header from "./Genaral/Header";
 import Footer from "./Genaral/Footer";
 import CallToAction from "./Genaral/CallToAction";
-import FlotForm from "./Genaral/FlotForm";
 
 const App = () => {
   return (
-    <div>
+    <div
+      className="flex flex-col p-4  w-full h-full"
+      style={{
+        background:
+          "linear-gradient(180deg, #12051f 0%, #1a0a2e 15%, #12051f 40%, #1a0833 70%, #12051f 100%)",
+      }}
+    >
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -23,7 +28,6 @@ const App = () => {
       {/* <Footer /> */}
       <Footer />
       <CallToAction />
-      <FlotForm />
     </div>
   );
 };

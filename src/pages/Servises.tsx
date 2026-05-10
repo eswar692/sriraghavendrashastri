@@ -50,13 +50,13 @@ const services = [
 
 export default function Services() {
   return (
-    <div className="bg-gradient-to-b from-orange-50 to-yellow-100 py-20 px-6">
+    <div className=" py-20 px-6">
       {/* Heading */}
       <div className="text-center max-w-3xl mx-auto mb-16">
         <h2 className="text-5xl font-extrabold text-orange-700 drop-shadow-sm montserrat">
           Our Astrology Services
         </h2>
-        <p className="text-gray-700 mt-6 text-lg leading-relaxed roboto">
+        <p className="text-gray-100 mt-6 text-lg leading-relaxed roboto">
           Explore our wide range of astrology services designed to bring
           clarity, peace, and solutions to your life problems.
         </p>
@@ -85,13 +85,13 @@ export default function Services() {
 
               {/* Buttons */}
               <div className="mt-6 flex gap-4 roboto">
-                <a href="tel:916302133653">
+                <a href="tel:918073940819">
                   <button className="flex items-center gap-2 bg-orange-600 hover:bg-orange-700 text-white px-4 py-2 rounded-lg transition">
                     <Phone size={18} /> Call
                   </button>
                 </a>
                 <a
-                  href="https://wa.me/916302133653"
+                  href="https://wa.me/918073940819"
                   target="_blank"
                   rel="noopener noreferrer"
                 >

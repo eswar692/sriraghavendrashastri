@@ -1,144 +1,416 @@
 import { motion } from "framer-motion";
-import { ChevronRight } from "lucide-react";
 import useInViewOnce from "./InView";
 
+const gold = "#f5c518";
+const goldFaint = "rgba(255,200,60,0.2)";
+const textMuted = "rgba(255,220,120,0.65)";
+const textDim = "rgba(255,220,120,0.5)";
+
+const services = [
+  "Love Expert",
+  "Astrology Specialist",
+  "Love Problem Expert",
+  "Love Marriage Approval",
+  "Quick Rishta Marriage",
+];
+
+const whyChoose = [
+  "Relationship Problem",
+  "Husband-Wife Dispute Specialist",
+  "Happy Clients",
+  "Online Astrologer",
+  "Visa Problems",
+];
+
 export default function Footer() {
-  const [ref, inView] = useInViewOnce(0.2);
-
-  const services = [
-    "Love Expert",
-    "Astrology Specialist",
-    "Love Problem Expert",
-    "Love Marriage Approval",
-    "Quick Rishta Marriage",
-  ];
-
-  const whyChoose = [
-    "Relationship Problem",
-    "Husband-Wife Dispute Specialist",
-    "Happy Clients",
-    "Online Astrologer",
-    "Visa Problems",
-  ];
+  const [ref, inView] = useInViewOnce(0.15);
 
   return (
-    <motion.footer className="relative text-white  py-12 ">
-      {/* Background Image */}
+    <footer
+      style={{
+        background:
+          "linear-gradient(160deg,#12051f 0%,#1f0a3a 50%,#12051f 100%)",
+        borderTop: "1px solid rgba(255,200,60,0.2)",
+        position: "relative",
+        overflow: "hidden",
+        fontFamily: "'Nunito', sans-serif",
+      }}
+    >
+      {/* Star dots */}
       <div
-        className="absolute inset-0 bg-center bg-no-repeat bg-cover opacity-90"
         style={{
-          backgroundImage:
-            "url('https://i.pinimg.com/736x/bf/e8/53/bfe85357e954b496d9797add664907d6.jpg')",
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          backgroundImage: [
+            "radial-gradient(1px 1px at 10% 15%, rgba(255,220,100,0.5) 0%, transparent 100%)",
+            "radial-gradient(1.5px 1.5px at 40% 30%, rgba(255,240,180,0.5) 0%, transparent 100%)",
+            "radial-gradient(1px 1px at 80% 8%, rgba(255,220,100,0.4) 0%, transparent 100%)",
+            "radial-gradient(1px 1px at 65% 55%, rgba(255,220,100,0.35) 0%, transparent 100%)",
+            "radial-gradient(1px 1px at 25% 70%, rgba(255,240,180,0.4) 0%, transparent 100%)",
+            "radial-gradient(1px 1px at 90% 40%, rgba(255,220,100,0.3) 0%, transparent 100%)",
+          ].join(","),
         }}
-      ></div>
+      />
 
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/75"></div>
+      {/* Top ornament */}
+      <OrnamentRow />
 
-      {/* Content */}
+      {/* Main grid */}
       <motion.div
         ref={ref}
-        initial={{ scale: 0.9, opacity: 0 }}
-        animate={inView ? { scale: 1, opacity: 1 } : { scale: 0.9, opacity: 0 }}
-        transition={{ duration: 0.8 }}
-        className="mb-[200px] w-full relative grid grid-cols-1 md:grid-cols-4 gap-8 max-w-6xl mx-auto z-10 "
+        initial={{ opacity: 0, y: 30 }}
+        animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+        transition={{ duration: 0.7, ease: "easeOut" }}
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+          gap: 28,
+          padding: "28px 32px 12px",
+          position: "relative",
+          maxWidth: 1200,
+          margin: "0 auto",
+        }}
       >
-        <div className="px-6">
-          {/* About */}
-          <div>
-            <h2 className="font-bold text-xl mb-3 montserrat">
-              About Chamundeswari Astrology Center
-            </h2>
-            <p className="text-sm open-sans leading-relaxed">
-              <b>Chamundeswari Astrology Center</b> is ranked as one of South
-              India's Top 5 Astrologers. Using exceptional astrological skills,
-              Dr. Sri Sanjeev Swamy helps clients understand themselves, their
-              goals, aspirations, constraints, and potential.
-            </p>
-          </div>
-
-          {/* Contact */}
-          <div className="px-3">
-            <h2 className="font-bold text-xl mb-3 montserrat">Contact Us</h2>
-            <p className="open-sans">📞 91 63021 33653</p>
-            <p className="open-sans">💬 +91 63021 33653</p>
-            <p className="mt-2 font-bold text-yellow-500 montserrat">
-              Best Astro Guidance
-            </p>
-            <p className="text-sm open-sans">
-              AUTHENTIC | RELIABLE | GENUINE | SUPPORTIVE
-            </p>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h2 className="font-bold text-xl mb-3 montserrat">Our Services</h2>
-            <ul className="text-sm space-y-2 open-sans">
-              {services.map((service, idx) => (
-                <li key={idx} className="flex items-center gap-2">
-                  <ChevronRight className="w-4 h-4 text-yellow-500 flex-shrink-0" />
-                  <span>{service}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Why Choose */}
-          <div>
-            <h2 className="font-bold text-xl mb-3 montserrat">
-              Why Choose Us?
-            </h2>
-            <ul className="text-sm space-y-2 open-sans">
-              {whyChoose.map((item, idx) => (
-                <li key={idx} className="flex items-center gap-2">
-                  <ChevronRight className="w-4 h-4 text-yellow-500 flex-shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <AboutCol />
+        <ContactCol />
+        <ListCol title="Our Services" items={services} />
+        <ListCol title="Why Choose Us?" items={whyChoose} />
       </motion.div>
-      {/* copy right and my contact */}
-      <CopyRightAndContact />
-    </motion.footer>
+
+      <OrnamentDivider />
+      <CopyrightBar />
+    </footer>
   );
 }
 
-const CopyRightAndContact = () => {
-  return (
-    <div className="h-[200px] md:h-[80px] z-30 bg-gradient-to-r from-red-700 to-orange-600 text-white py-4 absolute bottom-0 left-0 right-0">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center">
-        {/* Left Column */}
-        <div className="mb-4 md:mb-0 text-center md:text-left flex gap-2">
-          <p className="font-montserrat text-sm montserrat font-semibold mt-2">
-            Designed and Developed By Eswar
-          </p>
-          <a
-            href="https://wa.me/918886921826?text=Hello%20Pro%20Daddy%20Agency"
-            className="text-lg font-bold font-roboto hover:underline hover:text-yellow-300 transition"
-          >
-            <button className=" text-black bg-white   py-2 px-4 rounded text-sm">
-              Pro Daddy Agency
-            </button>
-          </a>
-        </div>
+/* ── Ornament top row ── */
+const OrnamentRow = () => (
+  <div
+    style={{
+      display: "flex",
+      alignItems: "center",
+      gap: 10,
+      padding: "14px 32px 10px",
+      borderBottom: `1px solid ${goldFaint}`,
+    }}
+  >
+    <div
+      style={{
+        flex: 1,
+        height: 1,
+        background:
+          "linear-gradient(90deg,transparent,rgba(255,200,60,0.35),transparent)",
+      }}
+    />
+    <Diamond />
+    <span
+      style={{
+        fontFamily: "'Cinzel',serif",
+        fontSize: 11,
+        color: "rgba(255,200,60,0.55)",
+        letterSpacing: 2,
+        whiteSpace: "nowrap",
+      }}
+    >
+      SRİ RAGHAVENDRA SHASTRI
+    </span>
+    <Diamond />
+    <div
+      style={{
+        flex: 1,
+        height: 1,
+        background:
+          "linear-gradient(90deg,transparent,rgba(255,200,60,0.35),transparent)",
+      }}
+    />
+  </div>
+);
 
-        {/* Right Column */}
-        <div className="text-center md:text-right open-sans">
-          <p className="text-sm font-opensans">
-            © {new Date().getFullYear()}{" "}
-            <a
-              href="https://www.chamundeswariastro.com"
-              target="_blank"
-              className="font-semibold hover:text-yellow-300 transition"
-            >
-              www.chamundeswariastro.com
-            </a>{" "}
-            – All Rights Reserved.
-          </p>
+const Diamond = () => (
+  <div
+    style={{
+      width: 8,
+      height: 8,
+      background: gold,
+      transform: "rotate(45deg)",
+      flexShrink: 0,
+      boxShadow: "0 0 6px rgba(245,197,24,0.5)",
+    }}
+  />
+);
+
+const OrnamentDivider = () => (
+  <div
+    style={{
+      display: "flex",
+      alignItems: "center",
+      gap: 10,
+      padding: "10px 32px",
+    }}
+  >
+    <div
+      style={{
+        flex: 1,
+        height: 1,
+        background:
+          "linear-gradient(90deg,transparent,rgba(255,200,60,0.3),transparent)",
+      }}
+    />
+    <div
+      style={{
+        width: 7,
+        height: 7,
+        background: "rgba(245,197,24,0.6)",
+        transform: "rotate(45deg)",
+        flexShrink: 0,
+      }}
+    />
+    <div
+      style={{
+        flex: 1,
+        height: 1,
+        background:
+          "linear-gradient(90deg,transparent,rgba(255,200,60,0.3),transparent)",
+      }}
+    />
+  </div>
+);
+
+/* ── Col heading ── */
+const ColHeading = ({ children }: { children: React.ReactNode }) => (
+  <h3
+    style={{
+      fontFamily: "'Cinzel',serif",
+      fontSize: 13,
+      color: gold,
+      letterSpacing: "0.8px",
+      margin: "0 0 12px",
+      paddingBottom: 8,
+      borderBottom: `1px solid ${goldFaint}`,
+    }}
+  >
+    {children}
+  </h3>
+);
+
+/* ── About col ── */
+const AboutCol = () => (
+  <div>
+    {/* Logo */}
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 12,
+        marginBottom: 14,
+      }}
+    >
+      <div
+        style={{
+          width: 52,
+          height: 52,
+          borderRadius: "50%",
+          background: "linear-gradient(145deg,#f5c518,#b8860b)",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          fontSize: 24,
+          flexShrink: 0,
+          border: "2px solid rgba(255,220,80,0.4)",
+          boxShadow: "0 0 16px rgba(245,197,24,0.25)",
+        }}
+      >
+        🔯
+      </div>
+      <div>
+        <div
+          style={{
+            fontFamily: "'Cinzel',serif",
+            fontSize: 13,
+            fontWeight: 700,
+            color: gold,
+            lineHeight: 1.3,
+          }}
+        >
+          Sri Raghavendra Shastri
+          <br />
+          Astrology Center
+        </div>
+        <div
+          style={{
+            fontFamily: "'Crimson Pro',serif",
+            fontStyle: "italic",
+            fontSize: 11,
+            color: "rgba(255,220,120,0.6)",
+          }}
+        >
+          ~ Since 1950 ~
         </div>
       </div>
     </div>
-  );
-};
+    <p style={{ fontSize: 12, color: textMuted, lineHeight: 1.75, margin: 0 }}>
+      Ranked among South India's Top 5 Astrologers Raghavendra Shastri helps
+      clients understand themselves, their goals, constraints, and potential
+      with exceptional astrological wisdom.
+    </p>
+  </div>
+);
+
+/* ── Contact col ── */
+const ContactCol = () => (
+  <div>
+    <ColHeading>Contact Us</ColHeading>
+    <ContactRow icon="📞" text="+918073940819 " />
+    <ContactRow icon="💬" text="+918073940819" />
+    <div style={{ marginTop: 14 }}>
+      <span
+        style={{
+          display: "inline-block",
+          fontFamily: "'Cinzel',serif",
+          fontSize: 9,
+          letterSpacing: 1,
+          color: "#1a0a2e",
+          background: gold,
+          padding: "3px 10px",
+          borderRadius: 999,
+          marginBottom: 6,
+        }}
+      >
+        Best Astro Guidance
+      </span>
+      <div
+        style={{
+          fontSize: 10,
+          color: "rgba(255,200,60,0.45)",
+          letterSpacing: 1,
+          textTransform: "uppercase",
+        }}
+      >
+        Authentic · Reliable · Genuine
+      </div>
+    </div>
+  </div>
+);
+
+const ContactRow = ({ icon, text }: { icon: string; text: string }) => (
+  <div
+    style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}
+  >
+    <div
+      style={{
+        width: 28,
+        height: 28,
+        borderRadius: "50%",
+        background: "rgba(245,197,24,0.1)",
+        border: "1px solid rgba(255,200,60,0.25)",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        fontSize: 13,
+        flexShrink: 0,
+      }}
+    >
+      {icon}
+    </div>
+    <span style={{ fontSize: 12, color: textMuted }}>{text}</span>
+  </div>
+);
+
+/* ── Generic list col ── */
+const ListCol = ({ title, items }: { title: string; items: string[] }) => (
+  <div>
+    <ColHeading>{title}</ColHeading>
+    <ul
+      style={{
+        listStyle: "none",
+        margin: 0,
+        padding: 0,
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+      }}
+    >
+      {items.map((item) => (
+        <li
+          key={item}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            fontSize: 12,
+            color: textMuted,
+          }}
+        >
+          <span
+            style={{ color: gold, fontSize: 14, lineHeight: 1, flexShrink: 0 }}
+          >
+            ›
+          </span>
+          {item}
+        </li>
+      ))}
+    </ul>
+  </div>
+);
+
+/* ── Copyright bar ── */
+const CopyrightBar = () => (
+  <div
+    style={{
+      display: "flex",
+      alignItems: "center",
+      justifyContent: "space-between",
+      flexWrap: "wrap",
+      gap: 10,
+      padding: "14px 32px",
+      background: "rgba(0,0,0,0.45)",
+      borderTop: "1px solid rgba(255,100,50,0.25)",
+    }}
+  >
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap: 10,
+        flexWrap: "wrap",
+      }}
+    >
+      <span style={{ fontSize: 11, color: textDim }}>
+        Designed &amp; Developed by Eswar
+      </span>
+      <a
+        href="https://wa.me/918886921826?text=Hello%20Pro%20Daddy%20Agency"
+        style={{ textDecoration: "none" }}
+      >
+        <button
+          style={{
+            background: gold,
+            color: "#1a0a2e",
+            fontFamily: "'Nunito',sans-serif",
+            fontWeight: 700,
+            fontSize: 11,
+            padding: "4px 14px",
+            borderRadius: 6,
+            border: "none",
+            cursor: "pointer",
+          }}
+        >
+          Pro Daddy Agency
+        </button>
+      </a>
+    </div>
+    <div style={{ fontSize: 11, color: textDim, textAlign: "right" }}>
+      © {new Date().getFullYear()}{" "}
+      <a
+        href="https://www.sriraghavendrashastri.in"
+        target="_blank"
+        rel="noreferrer"
+        style={{ color: gold, textDecoration: "none" }}
+      >
+        www.sriraghavendrashastri.in
+      </a>{" "}
+      — All Rights Reserved.
+    </div>
+  </div>
+);

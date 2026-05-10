@@ -11,13 +11,18 @@ import { motion } from "framer-motion";
 import Testimonials from "../Genaral/Testimonial";
 import FAQ from "../Genaral/FAQ";
 import CardCarousel from "../Genaral/CardsCarousel";
-import ImageGrid from "../Genaral/ImageGrid";
 
 const Home = () => {
   return (
-    <div className="flex flex-col p-4 bg-orange-100 w-full h-full">
+    <div
+      className="flex flex-col p-4  w-full h-full"
+      style={{
+        background:
+          "linear-gradient(180deg, #12051f 0%, #1a0a2e 15%, #12051f 40%, #1a0833 70%, #12051f 100%)",
+      }}
+    >
       <Carousel />
-      <ImageGrid />
+      {/* <ImageGrid /> */}
       <CardCarousel />
       <Problems />
       <AboutAstrologer />
@@ -106,7 +111,7 @@ const Problems = () => {
 
           {/* Button */}
           <a
-            href="https://wa.me/916302133653"
+            href="https://wa.me/918073940819"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -123,7 +128,7 @@ const Problems = () => {
 
 const AboutAstrologer = () => {
   return (
-    <section className="bg-[#fdf2d0] py-10 px-6">
+    <section className=" py-10 px-6">
       <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
         {/* Left Side Content */}
         <div>
@@ -131,12 +136,12 @@ const AboutAstrologer = () => {
             LET'S KNOW ABOUT
           </button>
           <h2 className="text-2xl font-bold text-red-600 mb-4 montserrat">
-            Chamundeswari Astrology Center
+            Sri Raghavendra Shastri - The Astrological Guide
           </h2>
-          <p className="text-gray-800 leading-relaxed mb-4 open-sans">
+          <p className="text-gray-100 leading-relaxed mb-4 open-sans">
             The well-known astrologer in the world is{" "}
             <span className="font-semibold text-red-600">
-              Chamundeswari Astrology Center
+              Sri Raghavendra Shastri
             </span>{" "}
             Whenever we talk about astrology, his name is the first that springs
             to mind. He is here to give them astrological advice. He received
@@ -149,13 +154,13 @@ const AboutAstrologer = () => {
             individuals can seek guidance from him and effortlessly find
             solutions to all their issues.
           </p>
-          <p className="text-gray-800 leading-relaxed">
+          <p className="text-gray-100 leading-relaxed">
             His services have been utilised by numerous individuals. He still
             has a sizable international clientele that seeks his advice on how
             to solve their challenges. All branches of astrology are areas of
             expertise for{" "}
             <span className="font-semibold text-red-600">
-              Chamundeswari Astrology Center
+              Sri Raghavendra Shastri
             </span>
           </p>
         </div>
@@ -197,7 +202,7 @@ const AstrologyServices = () => {
     },
   ];
   return (
-    <section className="bg-gradient-to-b from-purple-50 to-pink-50 py-12 px-6">
+    <section className=" py-12 px-6">
       <div className="max-w-6xl mx-auto text-center">
         <h2 className="text-3xl font-bold text-pink-700 mb-8 montserrat">
           Our Other Astrology Services
@@ -220,7 +225,7 @@ const AstrologyServices = () => {
                 <p className="text-gray-600 text-sm mb-4 open-sans">
                   {service.desc}
                 </p>
-                <a href="tel:916302133653">
+                <a href="tel:918073940819">
                   <button className="montserrat flex items-center justify-center gap-2 w-full bg-gradient-to-r from-orange-400 to-red-500 text-white font-medium py-2.5 rounded-md hover:scale-105 transition-transform">
                     <Phone className="w-4 h-4" /> Call us now
                   </button>
@@ -238,22 +243,22 @@ const AstrologyServicesModern = () => {
   const services = [
     {
       title: "Marriage Specialist",
-      img: "https://astrologerdeepaksharma.in/images/s2.png",
-      phone: "+91 63021 33653",
+      img: "https://i.pinimg.com/736x/f5/52/6d/f5526d5d3a2bf351ae0121586c78cce0.jpg",
+      phone: "+91 8073940819",
     },
     {
       title: "Husband Wife Dispute",
-      img: "https://astrologerdeepaksharma.in/images/s1.png",
-      phone: "+91 63021 33653",
+      img: "https://i.pinimg.com/736x/6b/77/52/6b7752cf229f6bbf41fd13bdabad97d3.jpg",
+      phone: "+91 8073940819",
     },
     {
       title: "Ex Love Back Expert",
-      img: "https://astrologerdeepaksharma.in/images/s3.png",
-      phone: "+91 63021 33653",
+      img: "https://i.pinimg.com/736x/92/e2/66/92e2664b42007d1063e5ec8b22f046ce.jpg",
+      phone: "+91 8073940819",
     },
   ];
   return (
-    <section className="bg-gradient-to-b from-pink-50 to-orange-50 py-12 px-6">
+    <section className=" py-12 px-6">
       <div className="max-w-6xl mx-auto text-center">
         <h2 className="text-3xl font-bold text-red-600 mb-12">
           ✨ Best Astrology Services ✨
@@ -316,7 +321,7 @@ const AllServicesModern = () => {
     },
   ];
   return (
-    <div className="bg-gradient-to-b from-amber-50 to-orange-100 py-16 px-6">
+    <div className="py-16 px-6">
       <div className="max-w-7xl mx-auto text-center">
         <h2 className="text-4xl font-extrabold text-red-600 mb-12 montserrat">
           🌟 Our Premium Astrology Services 🌟
@@ -334,7 +339,7 @@ const AllServicesModern = () => {
                 {service.title}
               </h3>
               <p className="text-gray-600 mb-6 open-sans">{service.desc}</p>
-              <a href="tel:916302133653">
+              <a href="tel:918073940819">
                 <button className="roboto flex items-center justify-center gap-2 bg-gradient-to-r from-red-500 to-pink-500 text-white px-6 py-2.5 rounded-full shadow-lg hover:shadow-red-400/50 hover:scale-105 transition-all">
                   <Phone className="w-4 h-4" />
                   Contact Us
@@ -350,7 +355,7 @@ const AllServicesModern = () => {
 
 function HomeLastDesign() {
   return (
-    <section className="bg-gradient-to-r from-yellow-100 via-orange-50 to-red-100 py-12 px-6">
+    <section className=" py-12 px-6">
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center">
         {/* Left Side - Image */}
         <div className="flex justify-center">
@@ -364,28 +369,28 @@ function HomeLastDesign() {
         {/* Right Side - Content */}
         <div className="space-y-6">
           <h2 className="text-3xl md:text-4xl font-extrabold text-red-700">
-            Astrologer Sanjeev Swamy
+            Sri Raghavendra Shastri - Your Trusted Astrological Guide
           </h2>
-          <h3 className="text-xl font-semibold text-gray-800">
+          <h3 className="text-xl font-semibold text-gray-100">
             Best Astrologer in India
           </h3>
-          <p className="text-gray-600 leading-relaxed">
-            Astrologer Sanjeev Swamy stands amidst the celebrated Vastu
-            Consultants. His guidance sheds light on inner contradictions and
-            reveals natural strengths of people.
+          <p className="text-gray-100 leading-relaxed">
+            Raghavendra Shastri stands amidst the celebrated Vastu Consultants.
+            His guidance sheds light on inner contradictions and reveals natural
+            strengths of people.
           </p>
 
           {/* Contact Section */}
           <div className="flex flex-wrap gap-4 items-center">
             <a
-              href="tel:916302133653"
+              href="tel:918073940819"
               className="flex items-center gap-2 bg-red-600 text-white px-5 py-3 rounded-2xl font-medium shadow-md hover:bg-red-700 transition"
             >
               <Phone size={20} /> Call Now
             </a>
 
             <a
-              href="https://wa.me/916302133653"
+              href="https://wa.me/918073940819"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 bg-green-600 text-white px-5 py-3 rounded-2xl font-medium shadow-md hover:bg-green-700 transition"
